@@ -1,0 +1,11 @@
+dataset,detector,events_detected,recall,median_delay_s,false_alarms_per_hour,benign_alarm_frac,S1:industroyer_active_solar_power,S2:industroyer_active_battery_storage,S3:attack_window,S4:mitm_phase_1,S4:mitm_phase_2,S5:mitm_phase_1,S5:mitm_phase_2,S6:attack_mqtt,S6:mqtt_price_manipulation,C1:dos_flood,C1:recon_scan,C1:register_inject,C1:restore,C2:arp_mitm,C2:override_disable,C2:setpoint_drift,C2:slow_enum,C2:stealth_restore,C3:damage_observe,C3:evidence_cleanup,C3:initial_access,C3:ladder_upload,C3:sensor_spoof,C4:arp_mitm,C4:dwell,C4:false_data,C4:full_cleanup,C4:full_recon,C4:return_escalate
+Data4Cyber,Network,9/9,1.0,2.0,1281.375,0.3559375,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,,,,,,,,,,
+Data4Cyber,Physical,8/9,0.8888888888888888,12.5,407.25,0.113125,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,,,,,,,,,,,,,,,,,,,,
+Data4Cyber,Consistency,9/9,1.0,0.0,972.0,0.27,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,,,,,,,,,,
+Data4Cyber,Score fusion (sum),9/9,1.0,1.0,1497.375,0.4159375,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,,,,,,,,,,
+Data4Cyber,Ours (Network OR Consistency),9/9,1.0,0.0,1895.625,0.5265625,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,,,,,,,,,,,,,,,,,,,,
+ProvICS,Network,11/20,0.55,34.0,406.5182589784638,0.11292173860512883,,,,,,,,,,0.0,1.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0
+ProvICS,Physical,18/20,0.9,0.0,2883.740598664935,0.8010390551847042,,,,,,,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+ProvICS,Consistency,17/20,0.85,0.0,2591.017005467122,0.7197269459630894,,,,,,,,,,1.0,0.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+ProvICS,Score fusion (sum),19/20,0.95,0.0,2879.4998036668985,0.7998610565741384,,,,,,,,,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+ProvICS,Ours (Network OR Consistency),18/20,0.9,0.0,2614.830700456097,0.7263418612378046,,,,,,,,,,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0

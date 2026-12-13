@@ -1,0 +1,15 @@
+events_detected,n_events,median_delay_s,false_episodes_per_day,false_alarm_seconds_frac,benign_ops_alarmed,n_benign_ops,protocol,detector
+18,18,0.5,128.3983849259758,0.010234410049349484,10,10,A,Network
+1,18,39.0,4.845222072678331,0.045339838492597574,3,10,A,Process (IF)
+18,18,0.0,0.0,1.0,10,10,A,Consistency (plain)
+18,18,0.5,150.20188425302825,0.016403095558546434,10,10,A,Score fusion (sum)
+14,18,0.0,24.226110363391655,0.5524618663077613,6,10,A,Consistency (command-anchored)
+0,18,,0.0,0.0,0,10,A,Uncommanded change flag
+18,18,0.0,62.987886944818314,0.5556583669807088,10,10,A,Ours: Network OR anchored Consistency OR uncommanded
+18,18,0.5,5.389221556886228,0.00034306387225548903,10,10,B,Network
+15,18,0.0,24.25149700598803,0.5424463572854291,8,10,B,Process (IF)
+16,18,0.0,10.778443113772456,0.6759293912175649,10,10,B,Consistency (plain)
+18,18,0.0,51.19760479041916,0.47604790419161674,10,10,B,Score fusion (sum)
+17,18,0.0,16.167664670658684,0.6303330838323353,6,10,B,Consistency (command-anchored)
+0,18,,0.0,0.0,0,10,B,Uncommanded change flag
+18,18,0.0,5.389221556886228,0.6306761477045908,10,10,B,Ours: Network OR anchored Consistency OR uncommanded

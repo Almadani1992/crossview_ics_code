@@ -1,0 +1,51 @@
+events_detected,n_events,median_delay_s,false_episodes_per_day,false_alarm_seconds_frac,benign_ops_alarmed,n_benign_ops,dataset,detector,warmup
+6,8,9.0,211.59183673469386,0.005714285714285714,0,0,Data4Cyber,Network,0.5
+0,8,,0.0,0.0,0,0,Data4Cyber,Physical (IF),0.5
+4,8,37.5,0.0,0.00040816326530612246,0,0,Data4Cyber,Score fusion (sum),0.5
+5,8,15.0,35.265306122448976,0.0032653061224489797,0,0,Data4Cyber,Consistency,0.5
+0,8,,0.0,0.0,0,0,Data4Cyber,Command-response (freeze),0.5
+6,8,7.0,70.53061224489795,0.004489795918367347,0,0,Data4Cyber,Ours: Network OR Consistency OR Command-response,0.5
+14,20,1.0,126.08439159188995,0.26429037165833513,0,0,ProvICS,Network,0.5
+16,20,0.0,59.018225851522956,0.5356133759741671,0,0,ProvICS,Physical (IF),0.5
+14,20,1.0,126.08439159188995,0.26429037165833513,0,0,ProvICS,Score fusion (sum),0.5
+16,20,0.0,80.4793988884404,0.36350793305803086,0,0,ProvICS,Consistency,0.5
+0,20,,1.34132331480734,0.013646101779116342,0,0,ProvICS,Command-response (freeze),0.5
+17,20,0.0,89.86866209209178,0.503508554041047,0,0,ProvICS,Ours: Network OR Consistency OR Command-response,0.5
+14,20,1.0,130.2391365032102,0.2570019540336838,0,0,ProvICS (post-sabotage period excluded),Network,0.5
+16,20,0.0,70.74718526100307,0.4516050990974225,0,0,ProvICS (post-sabotage period excluded),Physical (IF),0.5
+14,20,1.0,130.2391365032102,0.2570019540336838,0,0,ProvICS (post-sabotage period excluded),Score fusion (sum),0.5
+16,20,0.0,96.47343444682235,0.23701498092490927,0,0,ProvICS (post-sabotage period excluded),Consistency,0.5
+0,20,,1.6078905741137062,0.016358053410254026,0,0,ProvICS (post-sabotage period excluded),Command-response (freeze),0.5
+17,20,0.0,107.72866846561831,0.40483855959802734,0,0,ProvICS (post-sabotage period excluded),Ours: Network OR Consistency OR Command-response,0.5
+18,18,0.5,5.102763997165131,0.00032482872667139145,10,10,Sherlock,Network,0.5
+17,18,0.0,68.88731396172928,0.628632175761871,8,10,Sherlock,Physical (IF),0.5
+18,18,0.0,53.579021970233875,0.5624852350578786,10,10,Sherlock,Score fusion (sum),0.5
+1,18,0.0,35.719347980155916,0.05610678006142216,0,10,Sherlock,Consistency,0.5
+15,18,62.0,5.102763997165131,0.0005315379163713678,0,10,Sherlock,Command-response (freeze),0.5
+18,18,0.5,33.16796598157335,0.05058469170800851,0,10,Sherlock,Ours: Network OR Consistency OR Command-response,0.5
+18,18,0.5,5.102763997165131,0.00032482872667139145,1,10,Sherlock,Network (command-aware),0.5
+8,8,13.0,301.25523012552304,0.011157601115760111,0,0,Data4Cyber,Network,2.0
+0,8,,0.0,0.0,0,0,Data4Cyber,Physical (IF),2.0
+6,8,28.5,180.7531380753138,0.007670850767085077,0,0,Data4Cyber,Score fusion (sum),2.0
+5,8,15.0,60.2510460251046,0.005578800557880056,0,0,Data4Cyber,Consistency,2.0
+0,8,,0.0,0.0,0,0,Data4Cyber,Command-response (freeze),2.0
+6,8,7.0,60.2510460251046,0.007670850767085077,0,0,Data4Cyber,Ours: Network OR Consistency OR Command-response,2.0
+10,20,34.5,2.928118751482699,5.083539499101908e-05,0,0,ProvICS,Network,2.0
+11,20,0.0,62.95455315687803,0.06798386823465619,0,0,ProvICS,Physical (IF),2.0
+10,20,34.5,60.026434405395335,0.020808621682990476,0,0,ProvICS,Score fusion (sum),2.0
+16,20,0.0,1.4640593757413496,0.19058189582133053,0,0,ProvICS,Consistency,2.0
+0,20,,0.0,0.0,0,0,ProvICS,Command-response (freeze),2.0
+17,20,0.0,2.928118751482699,0.1885145897583624,0,0,ProvICS,Ours: Network OR Consistency OR Command-response,2.0
+10,20,34.5,3.5750491362366814,6.206682528188683e-05,0,0,ProvICS (post-sabotage period excluded),Network,2.0
+11,20,0.0,32.17544222613014,0.029461053067135617,0,0,ProvICS (post-sabotage period excluded),Physical (IF),2.0
+10,20,34.5,41.11306506672184,0.013344367435605669,0,0,ProvICS (post-sabotage period excluded),Score fusion (sum),2.0
+16,20,0.0,1.7875245681183407,0.01175131892003724,0,0,ProvICS (post-sabotage period excluded),Consistency,2.0
+0,20,,0.0,0.0,0,0,ProvICS (post-sabotage period excluded),Command-response (freeze),2.0
+17,20,0.0,3.5750491362366814,0.010841005482569567,0,0,ProvICS (post-sabotage period excluded),Ours: Network OR Consistency OR Command-response,2.0
+7,18,2.0,0.0,0.0,0,10,Sherlock,Network,2.0
+11,18,13.0,97.5569698213919,0.20009580510504346,7,10,Sherlock,Physical (IF),2.0
+14,18,1.0,17.73763087661671,0.09255457469376582,7,10,Sherlock,Score fusion (sum),2.0
+1,18,27.0,0.0,0.0,0,10,Sherlock,Consistency,2.0
+15,18,62.0,5.912543625538903,0.0006158899609936358,0,10,Sherlock,Command-response (freeze),2.0
+15,18,40.0,5.912543625538903,0.0006158899609936358,0,10,Sherlock,Ours: Network OR Consistency OR Command-response,2.0
+7,18,2.0,0.0,0.0,0,10,Sherlock,Network (command-aware),2.0
