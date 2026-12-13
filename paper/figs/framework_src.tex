@@ -1,0 +1,221 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,shapes.geometric,decorations.pathreplacing,shapes.gates.logic.US}
+\definecolor{ink}{HTML}{1F2937}\definecolor{mute}{HTML}{6B7280}\definecolor{line}{HTML}{CBD5E1}
+\definecolor{cA}{HTML}{2563EB}\definecolor{cB}{HTML}{EA580C}\definecolor{cC}{HTML}{059669}
+\definecolor{cV}{HTML}{7C3AED}\definecolor{cR}{HTML}{DC2626}\definecolor{cY}{HTML}{D97706}
+\newcommand{\fb}{\fontsize{6}{7.1}\selectfont}
+\newcommand{\fs}{\fontsize{5.3}{6.2}\selectfont}
+\newcommand{\ft}{\fontsize{6.8}{8}\selectfont}
+\begin{document}
+\begin{tikzpicture}[
+  font=\fb\color{ink},
+  every node/.append style={execute at begin node={\thickmuskip=3mu plus 1mu\medmuskip=2mu plus 1mu\thinmuskip=2mu}},
+  >={Stealth[length=1.6mm,width=1.3mm]},
+  stage/.style={draw=#1, dashed, line width=0.6pt, rounded corners=5pt, fill=#1!3},
+  pill/.style={fill=#1, text=white, font=\ft\bfseries, rounded corners=2pt, inner xsep=5pt, inner ysep=2.2pt},
+  module/.style={draw=#1!70, fill=white, line width=0.6pt, rounded corners=3pt},
+  mtitle/.style={font=\ft\bfseries, text=#1!85!black, anchor=north west, inner sep=2.5pt},
+  box/.style 2 args={draw=#1!65, fill=#1!9, rounded corners=2pt, line width=0.5pt, text width=#2, align=center,
+                     inner xsep=2pt, inner ysep=2.2pt, minimum height=7.5mm},
+  card/.style={draw=#1!65, fill=white, rounded corners=2pt, line width=0.5pt},
+  arr/.style={->, draw=ink!75, line width=0.6pt},
+  thick arr/.style={->, draw=ink!75, line width=0.9pt},
+  db/.style={cylinder, shape border rotate=90, aspect=0.28, draw=#1!80!black, fill=#1!22, minimum height=6.3mm, minimum width=5.2mm, line width=0.5pt},
+]
+% ============================================================== frames
+\node[stage=mute, minimum width=30mm, minimum height=73mm, anchor=north west] (S0) at (0,0) {};
+\node[stage=cB,   minimum width=34mm, minimum height=73mm, anchor=north west] (S1) at (3.35,0) {};
+\node[stage=cA,   minimum width=82mm, minimum height=73mm, anchor=north west] (S2) at (7.1,0) {};
+\node[stage=cC,   minimum width=29mm, minimum height=73mm, anchor=north west] (S3) at (15.65,0) {};
+\node[pill=ink] at (S0.north) {Input};
+\node[pill=cB]  at (S1.north) {Stage I: Views on one clock};
+\node[pill=cA]  at (S2.north) {Stage II: Cross-view checks};
+\node[pill=cC]  at (S3.north) {Stage III: Decision};
+\def\ya{-1.55}\def\yb{-3.85}\def\yc{-6.15}
+
+% ============================================================== INPUT
+\foreach \nm/\ex/\cc/\xx in {Data4Cyber/power grid/cA/0.55, ProvICS/chemical/cB/1.5, Sherlock/MV grid/cC/2.45}{
+  \node[db=\cc] at (\xx,-0.75) {};
+  \node[font=\fs\bfseries, anchor=north] at (\xx,-1.11) {\nm};
+  \node[font=\fs, text=mute, anchor=north] at (\xx,-1.35) {\ex};
+}
+\draw[decorate, decoration={brace, amplitude=3pt, mirror}, draw=cV, line width=0.5pt] (0.2,-1.68) -- (2.8,-1.68);
+\node[font=\fs, text=cV, anchor=north] at (1.5,-1.8) {three plants, 46 attacks};
+% network traffic card
+\node[card=mute, minimum width=26mm, minimum height=13.5mm, anchor=north] (net) at (1.5,-2.3) {};
+\node[font=\fb\bfseries, anchor=north] at ($(net.north)+(0,-0.03)$) {network traffic};
+\begin{scope}[shift={($(net.center)+(0,-0.14)$)}]
+  \node[draw=cV!70, fill=cV!12, minimum width=8mm, minimum height=2.7mm, inner sep=0pt, font=\fs, rounded corners=1pt] (cc) at (-0.25,0.2) {controller};
+  \foreach \i/\x in {1/-0.8,2/-0.25,3/0.3}{\node[draw=line!90!black, fill=white, minimum width=4mm, minimum height=2.6mm, inner sep=0pt, font=\fs] (f\i) at (\x,-0.3) {PLC}; \draw[mute, line width=0.3pt] (f\i.north)--(cc.south);}
+  \node[draw=cR!70, fill=cR!10, minimum width=4.6mm, minimum height=2.6mm, inner sep=0pt, font=\fs] (rg) at (0.85,0.2) {rogue};
+  \draw[cR, dashed, line width=0.4pt, ->] (rg.south) -- (f3.north east);
+\end{scope}
+\node[font=\fs, text=mute, anchor=north] at (net.south) {Modbus/TCP, IEC 104, MQTT};
+% telemetry card
+\node[card=mute, minimum width=26mm, minimum height=12mm, anchor=north] (phy) at (1.5,-4.25) {};
+\node[font=\fb\bfseries, anchor=north] at ($(phy.north)+(0,-0.03)$) {process telemetry};
+\begin{scope}[shift={($(phy.south west)+(0.22,0.14)$)}]
+  \draw[mute,->,line width=0.35pt] (0,0)--(2.2,0); \draw[mute,->,line width=0.35pt] (0,0)--(0,0.7);
+  \draw[cA, line width=0.6pt, domain=0:2.05, samples=50] plot (\x,{0.38+0.14*sin(220*\x)});
+  \draw[cC, line width=0.6pt, domain=0:2.05, samples=50] plot (\x,{0.2+0.08*sin(220*\x+60)});
+\end{scope}
+\node[font=\fs, text=mute, anchor=north] at (phy.south) {meters, sensors, setpoints};
+% reference data
+\node[box={mute}{25mm}, fill=white, anchor=north, minimum height=8mm] (ref) at (1.5,-5.92) {$\mathcal{D}_{\mathrm{fit}}$: benign training run\\$\mathcal{D}_{\mathrm{wu}}$: attack-free warm-up};
+
+% ============================================================== STAGE I
+% network view: per-second bars
+\node[card=cB, minimum width=30mm, minimum height=17mm, anchor=north] (vn) at (5.05,-0.42) {};
+\node[font=\fb\bfseries, anchor=north west] at ($(vn.north west)+(0.04,-0.03)$) {network view $\mathbf{x}^{N}_t$};
+\begin{scope}[shift={($(vn.south west)+(0.2,0.42)$)}]
+  \foreach \x/\h in {0/0.22,1/0.3,2/0.25,3/0.28,4/0.2,5/0.32,6/0.26,7/0.62,8/0.7,9/0.29,10/0.24,11/0.27}{
+    \pgfmathsetmacro{\cl}{(\x==7 || \x==8) ? 1 : 0}
+    \ifdim\cl pt=1pt \fill[cR!70] (\x*0.21,0) rectangle ++(0.15,\h); \else \fill[cB!55] (\x*0.21,0) rectangle ++(0.15,\h); \fi}
+  \draw[mute, line width=0.35pt] (-0.05,0) -- (2.55,0);
+\end{scope}
+\node[font=\fs, text=mute, anchor=south] at ($(vn.south)+(0,0.03)$) {rates, hosts, ports, frames per second};
+% command log: mini table
+\node[card=cB, minimum width=30mm, minimum height=17mm, anchor=north] (vc) at (5.05,-2.72) {};
+\node[font=\fb\bfseries, anchor=north west] at ($(vc.north west)+(0.04,-0.03)$) {command log $\mathcal{C}$};
+\begin{scope}[shift={($(vc.north west)+(0.15,-0.42)$)}]
+  \foreach \c/\t in {0/$t$,1/source,2/target,3/type}{\node[font=\fs\bfseries, anchor=west, inner sep=0.5pt] at (\c*0.66,0) {\t};}
+  \draw[mute, line width=0.3pt] (0,-0.1) -- (2.7,-0.1);
+  \foreach \r/\a/\b/\cc/\d/\tc in {1/12:01/ctrl/PLC 2/write/ink, 2/12:04/ctrl/PLC 1/select/ink, 3/12:07/rogue/PLC 3/write/cR}{
+    \node[font=\fs, anchor=west, inner sep=0.5pt, text=\tc] at (0,-\r*0.21) {\a};
+    \node[font=\fs, anchor=west, inner sep=0.5pt, text=\tc] at (0.66,-\r*0.21) {\b};
+    \node[font=\fs, anchor=west, inner sep=0.5pt, text=\tc] at (1.32,-\r*0.21) {\cc};
+    \node[font=\fs, anchor=west, inner sep=0.5pt, text=\tc] at (1.98,-\r*0.21) {\d};}
+\end{scope}
+\node[font=\fs, text=mute, anchor=south] at ($(vc.south)+(0,0.03)$) {decoded control writes};
+% process view: heat strip
+\node[card=cB, minimum width=30mm, minimum height=17mm, anchor=north] (vp) at (5.05,-5.02) {};
+\node[font=\fb\bfseries, anchor=north west] at ($(vp.north west)+(0.04,-0.03)$) {process view $\mathbf{x}^{P}_t$};
+\begin{scope}[shift={($(vp.north west)+(0.2,-0.42)$)}]
+  \foreach \r/\vals in {1/{30,35,32,38,34,36,33,37,35,31,34,36},2/{55,52,58,54,56,53,57,55,54,56,58,55},3/{20,22,21,24,23,22,20,22,22,22,22,22},4/{70,66,72,68,71,69,73,67,70,72,69,71}}{
+    \foreach \v [count=\c from 0] in \vals {\ifnum\c<10 \fill[cA!\v, draw=white, line width=0.3pt] (\c*0.2,-\r*0.17+0.17) rectangle ++(0.2,-0.17);\fi}}
+  \foreach \r/\d in {1/dev 1,2/dev 1,3/dev 2,4/dev 3}{\node[font=\fs, text=mute, anchor=west, inner sep=0.5pt] at (2.03,-\r*0.17+0.085) {\d};}
+\end{scope}
+\node[font=\fs, text=mute, anchor=south] at ($(vp.south)+(0,0.03)$) {variable $j$ on device $d(j)$, 1 s step};
+% input -> stage I
+\draw[thick arr, rounded corners=2pt] (net.east) -- (3.17,0 |- net.east) |- (vn.west);
+\draw[thick arr, rounded corners=2pt] (3.17,0 |- net.east) |- (vc.west);
+\fill[ink!75] (3.17,0 |- net.east) circle (0.04);
+\draw[thick arr, rounded corners=2pt] (phy.east) -- (3.17,0 |- phy.east) |- (vp.west);
+
+% ============================================================== STAGE II modules
+\node[module=cV, minimum width=77mm, minimum height=20.5mm, anchor=north west] (MA) at (7.45,-0.42) {};
+\node[module=cC, minimum width=77mm, minimum height=20.5mm, anchor=north west] (MB) at (7.45,-2.72) {};
+\node[module=cA, minimum width=77mm, minimum height=20.5mm, anchor=north west] (MC) at (7.45,-5.02) {};
+\node[mtitle=cV] at (MA.north west) {(a) Command-aware network check};
+\node[mtitle=cC] at (MB.north west) {(b) Command--response check};
+\node[mtitle=cA] at (MC.north west) {(c) Cross-device consistency check};
+\def\ra{-1.72}\def\rb{-4.02}\def\rc{-6.32}
+
+% ---------- (a)
+\node[minimum width=13mm, minimum height=9mm, inner sep=0pt] (ia) at (8.3,\ra) {};
+\begin{scope}[shift={($(ia.south west)+(-0.02,0.18)$)}]
+  \fill[cV!15] (0.42,0) rectangle (1.05,0.62);
+  \draw[mute,->,line width=0.35pt] (0,0)--(1.32,0);
+  \node[font=\fs, anchor=north, inner sep=0.5pt] at (1.28,0) {$t$};
+  \draw[cV, line width=0.8pt] (0.5,0) -- (0.5,0.62);
+  \node[font=\fs, text=cV, anchor=south, inner sep=0.5pt] at (0.5,0.62) {cmd};
+  \draw[cR, line width=0.8pt] (1.18,0) -- (1.18,0.5);
+  \node[font=\fs, text=cR, anchor=south, inner sep=0.5pt] at (1.18,0.5) {rogue};
+  \draw[decorate, decoration={brace, amplitude=1.5pt, mirror}, draw=cV, line width=0.35pt] (0.42,-0.04) -- (1.05,-0.04);
+\end{scope}
+\node[font=\fs, text=mute, anchor=north] at ($(ia.south)+(0,0.06)$) {excuse window};
+\node[box={cV}{15.5mm}, right=2.6mm of ia] (a1) {allow-list $\mathcal{A}$\\of controllers\\from $\mathcal{D}_{\mathrm{fit}}$};
+\node[box={cV}{17.5mm}, right=2.6mm of a1] (a2) {inside the window:\\drop features the\\command explains};
+\node[box={cV}{16mm}, right=2.6mm of a2] (a3) {$s_N$: top-2 robust\\$|z|$ + count of\\rogue commands};
+\draw[arr] (ia.east) -- (a1.west); \draw[arr] (a1.east) -- (a2.west); \draw[arr] (a2.east) -- (a3.west);
+
+% ---------- (b)
+\node[minimum width=13mm, minimum height=9mm, inner sep=0pt] (ib) at (8.3,\rb) {};
+\begin{scope}[shift={($(ib.south west)+(-0.02,0.18)$)}]
+  \draw[mute,->,line width=0.35pt] (0,0)--(1.32,0);
+  \node[font=\fs, anchor=north, inner sep=0.5pt] at (1.28,0) {$t$};
+  \draw[cC, line width=0.6pt, domain=0:0.62, samples=30] plot (\x,{0.32+0.13*sin(520*\x)});
+  \draw[cR, line width=0.8pt] (0.62,{0.32+0.13*sin(520*0.62)}) -- (1.25,{0.32+0.13*sin(520*0.62)});
+  \draw[<->, cR, line width=0.35pt] (0.62,0.62) -- (1.25,0.62);
+  \node[font=\fs, text=cR, anchor=south, inner sep=0.5pt] at (0.93,0.62) {$\rho_j(t)$};
+\end{scope}
+\node[font=\fs, text=mute, anchor=north] at ($(ib.south)+(0,0.06)$) {frozen reading};
+\node[box={cC}{15.5mm}, right=2.6mm of ib] (b1) {longest normal\\unchanged run $L_j$\\from $\mathcal{D}_{\mathrm{fit}}$};
+\node[box={cC}{17.5mm}, right=2.6mm of b1] (b2) {$\rho_j>\max(2L_j,30)$\\and no legitimate\\command nearby};
+\node[box={cC}{16mm}, right=2.6mm of b2] (b3) {$s_R\in\{0,1\}$:\\response not\\explained};
+\draw[arr] (ib.east) -- (b1.west); \draw[arr] (b1.east) -- (b2.west); \draw[arr] (b2.east) -- (b3.west);
+
+% ---------- (c)
+\node[minimum width=13mm, minimum height=9mm, inner sep=0pt] (ic) at (8.3,\rc) {};
+\begin{scope}[shift={(ic.center)}]
+  \node[draw=cA!70, fill=cA!12, circle, minimum size=3.6mm, inner sep=0pt, font=\fs] (d1) at (-0.45,0.22) {1};
+  \node[draw=cA!70, fill=cA!12, circle, minimum size=3.6mm, inner sep=0pt, font=\fs] (d2) at (-0.45,-0.24) {2};
+  \node[draw=cR!70, fill=cR!10, circle, minimum size=4.2mm, inner sep=0pt, font=\fs] (d3) at (0.42,0) {$x_j$};
+  \draw[->, cA, line width=0.45pt] (d1) -- (d3); \draw[->, cA, line width=0.45pt] (d2) -- (d3);
+\end{scope}
+\node[font=\fs, text=mute, anchor=north] at ($(ic.south)+(0,0.06)$) {other devices};
+\node[box={cA}{15.5mm}, right=2.6mm of ic] (c1) {ridge model\\$\hat{x}_j=f_j(\mathbf{x}_{-d(j)})$\\fit on $\mathcal{D}_{\mathrm{fit}}$};
+\node[minimum width=17mm, minimum height=9mm, inner sep=0pt, right=2.6mm of c1] (c2) {};
+\begin{scope}[shift={($(c2.south west)+(0.1,0.12)$)}]
+  \draw[mute,->,line width=0.35pt] (0,0)--(1.6,0); \draw[mute,->,line width=0.35pt] (0,0)--(0,0.72);
+  \draw[cR, dashed, line width=0.45pt] (0,0.5) -- (1.55,0.5);
+  \node[font=\fs, text=cR, anchor=south east, inner sep=0.5pt] at (1.55,0.5) {$\tau_C$};
+  \foreach \x/\h in {0.12/0.1,0.25/0.14,0.38/0.08,0.51/0.12,0.64/0.1,0.77/0.16,0.9/0.11,1.03/0.58,1.16/0.62,1.29/0.13,1.42/0.09}{
+    \pgfmathsetmacro{\big}{\h>0.5 ? 1 : 0}
+    \ifdim\big pt=1pt \draw[cR, line width=1.3pt] (\x,0) -- (\x,\h); \else \draw[cA, line width=1.3pt] (\x,0) -- (\x,\h); \fi}
+  \node[font=\fs, anchor=west, inner sep=0.5pt] at (0.04,0.66) {$r_j(t)$};
+\end{scope}
+\node[box={cA}{16mm}, right=2.6mm of c2] (c3) {$s_C$: mean of the\\top-3 residuals in\\known configs.};
+\draw[arr] (ic.east) -- (c1.west); \draw[arr] (c1.east) -- (c2.west); \draw[arr] (c2.east) -- (c3.west);
+
+% stage I -> II
+\draw[thick arr] (vn.east |- ia.west) -- (MA.west |- ia.west);
+\draw[thick arr] (vc.east |- ib.west) -- (MB.west |- ib.west);
+\draw[thick arr] (vp.east |- ic.west) -- (MC.west |- ic.west);
+% command log also feeds (a)
+\draw[thick arr, rounded corners=2pt] (6.95,0 |- ib.west) -- (6.95,-2.25) -- (MA.west |- 0,-2.25);
+\fill[ink!75] (6.95,0 |- ib.west) circle (0.04);
+% process view also feeds (b)
+\draw[thick arr, rounded corners=2pt] (7.2,0 |- ic.west) -- (7.2,-4.42) -- (MB.west |- 0,-4.42);
+\fill[ink!75] (7.2,0 |- ic.west) circle (0.04);
+
+% ============================================================== STAGE III
+% calibration card
+\node[card=cC, minimum width=26mm, minimum height=17mm, anchor=north] (cal) at (17.1,-0.42) {};
+\node[font=\fb\bfseries, anchor=north] at ($(cal.north)+(0,-0.03)$) {calibration on $\mathcal{D}_{\mathrm{wu}}$};
+\begin{scope}[shift={($(cal.south west)+(0.25,0.42)$)}]
+  \draw[mute,->,line width=0.35pt] (0,0)--(2.15,0);
+  \fill[cC!35] plot[domain=0:2.0, samples=40] (\x,{0.6*exp(-3.2*(\x-0.55)^2)}) -- (2.0,0) -- (0,0) -- cycle;
+  \draw[cC!80!black, line width=0.5pt, domain=0:2.0, samples=40] plot (\x,{0.6*exp(-3.2*(\x-0.55)^2)});
+  \draw[cR, dashed, line width=0.5pt] (1.62,0) -- (1.62,0.62);
+  \node[font=\fs, text=cR, anchor=west, inner sep=0.5pt] at (1.64,0.5) {$\tau$};
+\end{scope}
+\node[font=\fs, text=mute, anchor=south] at ($(cal.south)+(0,0.03)$) {$\tau_N,\tau_C$ = 99.9th percentile};
+% OR decision
+\node[card=cC, minimum width=26mm, minimum height=17mm, anchor=north] (dec) at (17.1,-2.72) {};
+\node[font=\fb\bfseries, anchor=north] at ($(dec.north)+(0,-0.03)$) {alarm rule};
+\node[or gate US, draw=cC!80!black, fill=cC!15, line width=0.5pt, logic gate inputs=nnn, minimum height=7.5mm, minimum width=7mm, inner sep=0pt, font=\fs\bfseries] (or) at ($(dec.center)+(0.28,-0.02)$) {OR};
+\foreach \i/\t in {1/{$s_N>\tau_N$},2/{$s_R=1$},3/{$s_C>\tau_C$}}{\draw[ink!75, line width=0.4pt] (or.input \i) -- ++(-0.3,0) node[left, font=\fs, inner sep=1pt] {\t};}
+\draw[ink!75, line width=0.4pt, ->] (or.output) -- ++(0.22,0) node[right, font=\fs\bfseries, text=cR, inner sep=1pt] {$a_t$};
+\node[font=\fs, text=mute, anchor=south] at ($(dec.south)+(0,0.03)$) {episodes: gaps $\leq$ 30 s merged};
+% explained alarm card
+\node[card=cC, minimum width=26mm, minimum height=17mm, anchor=north] (exp) at (17.1,-5.02) {};
+\node[font=\fb\bfseries, anchor=north] at ($(exp.north)+(0,-0.03)$) {explained alarm};
+\begin{scope}[shift={($(exp.north west)+(0.15,-0.5)$)}]
+  \foreach \i/\k/\v in {0/time/12:07:31, 1/check/{(c) consistency}, 2/evidence/{meters 1, 2, 4}, 3/source/172.16.3.x, 4/action/{inspect PLC 3}}{
+    \node[font=\fs\bfseries, anchor=west, inner sep=0.5pt] at (0,-\i*0.22) {\k};
+    \node[font=\fs, anchor=west, inner sep=0.5pt] at (0.78,-\i*0.22) {\v};}
+\end{scope}
+% II -> III
+\draw[draw=ink!75, line width=0.9pt, rounded corners=2pt] (a3.east) -- (15.4,0 |- a3.east) -- (15.4,0 |- b3.east);
+\draw[draw=ink!75, line width=0.9pt, rounded corners=2pt] (c3.east) -- (15.4,0 |- c3.east) -- (15.4,0 |- b3.east);
+\draw[thick arr] (b3.east) -- (dec.west |- b3.east);
+\fill[ink!75] (15.4,0 |- b3.east) circle (0.045);
+\draw[arr] (cal.south) -- (dec.north);
+\draw[arr] (dec.south) -- (exp.north);
+\end{tikzpicture}
+\end{document}
